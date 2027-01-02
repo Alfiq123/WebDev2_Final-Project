@@ -19,6 +19,7 @@
             ['label' => 'Pesan Masuk', 'route' => 'admin.contacts.index', 'active' => request()->routeIs('admin.contacts.*'), 'badge' => $unreadContactsCount ?? 0],
             ['label' => 'Profil Website', 'route' => 'admin.site-profile.edit', 'active' => request()->routeIs('admin.site-profile.*')],
         ];
+        $hasSiteLogo = $site?->logo && \Illuminate\Support\Facades\Storage::disk('public')->exists($site->logo);
     @endphp
 
     <div class="flex min-h-screen">
@@ -29,10 +30,14 @@
                class="fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 dark:border-slate-800 dark:bg-slate-900 print:hidden">
             <div class="flex h-16 items-center gap-2.5 border-b border-slate-200 px-5 dark:border-slate-800">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 text-slate-900 dark:text-white">
-                    <span class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-xs font-bold text-slate-950">
-                        SS
-                    </span>
-                    <span class="text-base font-bold tracking-tight">SetupSpace</span>
+                    @if ($hasSiteLogo)
+                        <img src="{{ asset('storage/'.$site->logo) }}" alt="{{ $site->site_name }}" class="size-8 shrink-0 rounded-lg object-cover">
+                    @else
+                        <span class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-xs font-bold text-slate-950">
+                            SS
+                        </span>
+                    @endif
+                    <span class="text-base font-bold tracking-tight">{{ $site?->site_name ?? 'SetupSpace' }}</span>
                 </a>
                 <span class="ml-auto rounded-md bg-amber-100/80 px-2 py-0.5 text-[10px] font-semibold text-amber-700 uppercase dark:bg-amber-500/15 dark:text-amber-300">Admin</span>
             </div>

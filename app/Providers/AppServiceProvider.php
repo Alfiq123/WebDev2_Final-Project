@@ -32,7 +32,7 @@ class AppServiceProvider extends ServiceProvider
                 });
         });
 
-        View::composer('layouts.public', function ($view): void {
+        View::composer(['layouts.public', 'layouts.user', 'layouts.admin'], function ($view): void {
             $view->with('site', once(fn (): ?SiteProfile => SiteProfile::query()->first()));
         });
 

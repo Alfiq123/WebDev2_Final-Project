@@ -11,6 +11,7 @@
     @php
         $currentUser = auth()->user();
         $hasAvatar = $currentUser->photo && \Illuminate\Support\Facades\Storage::disk('public')->exists($currentUser->photo);
+        $hasSiteLogo = $site?->logo && \Illuminate\Support\Facades\Storage::disk('public')->exists($site->logo);
         $sidebarLinks = [
             ['label' => 'Dashboard', 'route' => 'user.dashboard', 'active' => request()->routeIs('user.dashboard')],
             ['label' => 'Edit Profil', 'route' => 'user.profile.edit', 'active' => request()->routeIs('user.profile.*')],
@@ -28,10 +29,14 @@
                class="fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 dark:border-slate-800 dark:bg-slate-900">
             <div class="flex h-16 items-center gap-2.5 border-b border-slate-200 px-5 dark:border-slate-800">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 text-slate-900 dark:text-white">
-                    <span class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-cyan-400 text-xs font-bold text-slate-950">
-                        SS
-                    </span>
-                    <span class="text-base font-bold tracking-tight">SetupSpace</span>
+                    @if ($hasSiteLogo)
+                        <img src="{{ asset('storage/'.$site->logo) }}" alt="{{ $site->site_name }}" class="size-8 shrink-0 rounded-lg object-cover">
+                    @else
+                        <span class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-cyan-400 text-xs font-bold text-slate-950">
+                            SS
+                        </span>
+                    @endif
+                    <span class="text-base font-bold tracking-tight">{{ $site?->site_name ?? 'SetupSpace' }}</span>
                 </a>
                 <span class="ml-auto rounded-md bg-sky-100/80 px-2 py-0.5 text-[10px] font-semibold text-sky-700 uppercase dark:bg-sky-500/15 dark:text-sky-300">Member</span>
             </div>
