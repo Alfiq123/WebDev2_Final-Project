@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Kategori — Admin SetupSpace')
-@section('header', 'Tambah Kategori Baru')
+@section('title', 'Tambah Kategori - Admin SetupSpace')
+@section('header', 'Tambah Kategori')
 
 @section('content')
     <div class="max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8">
@@ -19,7 +19,7 @@
             </div>
 
             <div>
-                <label for="type" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Tipe Penggunaan</label>
+                <label for="type" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Dipakai Untuk</label>
                 <select id="type" name="type"
                         class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('type') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
                     <option value="all" @selected(old('type', 'all') === 'all')>Galeri &amp; Artikel</option>

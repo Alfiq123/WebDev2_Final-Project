@@ -79,3 +79,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/site-profile', [AdminSiteProfileController::class, 'edit'])->name('site-profile.edit');
         Route::put('/site-profile', [AdminSiteProfileController::class, 'update'])->name('site-profile.update');
     });
+
+
+Route::redirect('/admin', '/admin/dashboard');
+Route::redirect('/user', '/user/dashboard');

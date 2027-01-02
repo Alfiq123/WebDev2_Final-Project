@@ -29,12 +29,12 @@ class SiteProfileController extends Controller
             'address' => ['nullable', 'string', 'max:500'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
-            'site_name.required' => 'Nama website wajib diisi.',
-            'about_text.required' => 'Deskripsi tentang website wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.regex' => 'Format email wajib seperti xxx@xxx.xxx.',
-            'phone.regex' => 'Format telepon wajib xxxx-xxxx-xxxx (12 digit angka).',
-            'logo.image' => 'Logo harus berupa gambar yang valid.',
+            'site_name.required' => 'Nama website belum diisi.',
+            'about_text.required' => 'Deskripsi tentang website belum diisi.',
+            'email.email' => 'Format email salah.',
+            'email.regex' => 'Tulis email seperti nama@domain.com.',
+            'phone.regex' => 'Nomor telepon harus 12 angka dengan format xxxx-xxxx-xxxx.',
+            'logo.image' => 'Logo harus berupa gambar.',
             'logo.mimes' => 'Format logo harus JPG, JPEG, PNG, atau WEBP.',
             'logo.max' => 'Ukuran logo maksimal 2 MB.',
         ]);
@@ -61,6 +61,6 @@ class SiteProfileController extends Controller
         $siteProfile->fill($data)->save();
 
         return redirect()->route('admin.site-profile.edit')
-            ->with('success', 'Profil website berhasil diperbarui.');
+            ->with('success', 'Profil website berhasil disimpan.');
     }
 }

@@ -7,8 +7,8 @@
 <button
     type="button"
     data-theme-toggle
-    aria-label="Ganti tema tampilan"
-    title="Ganti Light / Dark Mode"
+    aria-label="Ganti tema"
+    title="Ganti mode terang/gelap"
     {{ $attributes->merge([
         'class' => "inline-flex {$sizeClass} shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white",
     ]) }}

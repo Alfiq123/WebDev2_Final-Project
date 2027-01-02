@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Artikel — Admin SetupSpace')
+@section('title', 'Edit Artikel - Admin SetupSpace')
 @section('header', 'Edit Artikel')
 
 @section('content')
@@ -53,7 +53,7 @@
                     <label for="status" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Status</label>
                     <select id="status" name="status"
                             class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('status') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
-                        <option value="published" @selected(old('status', $article->status) === 'published')>Terbit</option>
+                        <option value="published" @selected(old('status', $article->status) === 'published')>Tayang</option>
                         <option value="draft" @selected(old('status', $article->status) === 'draft')>Draft</option>
                     </select>
                     @error('status')
@@ -68,7 +68,7 @@
                     <img id="thumbnail-preview" src="{{ asset('storage/'.$article->thumbnail) }}" alt="{{ $article->title }}"
                          class="mb-3 aspect-video max-h-52 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
                 @else
-                    <img id="thumbnail-preview" src="#" alt="Preview"
+                    <img id="thumbnail-preview" src="#" alt="Pratinjau"
                          class="mb-3 hidden aspect-video max-h-52 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
                 @endif
                 <input type="file" id="thumbnail" name="thumbnail" accept=".jpg,.jpeg,.png,.webp"

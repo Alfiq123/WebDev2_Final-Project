@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', ($site?->site_name ?? 'SetupSpace') . ' — Inspirasi Desk Setup & PC Build')</title>
+    <title>@yield('title', ($site?->site_name ?? 'SetupSpace') . ' - Inspirasi Desk Setup & PC Build')</title>
     <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -28,11 +28,11 @@
             <nav class="hidden items-center gap-1 md:flex">
                 @php
                     $navLinks = [
-                        ['label' => 'Home', 'route' => 'home', 'active' => request()->routeIs('home')],
+                        ['label' => 'Beranda', 'route' => 'home', 'active' => request()->routeIs('home')],
                         ['label' => 'Profil', 'route' => 'profile', 'active' => request()->routeIs('profile')],
                         ['label' => 'Galeri', 'route' => 'gallery.*', 'href' => 'gallery.index', 'active' => request()->routeIs('gallery.*')],
                         ['label' => 'Artikel', 'route' => 'article.*', 'href' => 'article.index', 'active' => request()->routeIs('article.*')],
-                        ['label' => 'Contact Us', 'route' => 'contact', 'active' => request()->routeIs('contact')],
+                        ['label' => 'Kontak', 'route' => 'contact', 'active' => request()->routeIs('contact')],
                     ];
                 @endphp
 
@@ -56,7 +56,7 @@
                         @csrf
                         <button type="submit"
                                 class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-rose-400">
-                            Logout
+                            Keluar
                         </button>
                     </form>
                 @else
@@ -73,7 +73,7 @@
 
             <div class="flex items-center gap-2 md:hidden">
                 <x-theme-toggle size="md" />
-                <button type="button" id="mobile-menu-btn" aria-label="Buka navigasi"
+                <button type="button" id="mobile-menu-btn" aria-label="Buka menu"
                         class="inline-flex size-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white">
                     <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
@@ -102,7 +102,7 @@
                         @csrf
                         <button type="submit"
                                 class="w-full rounded-lg bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
-                            Logout
+                            Keluar
                         </button>
                     </form>
                 @else
@@ -139,18 +139,18 @@
                     <span class="text-base font-bold">{{ $site?->site_name ?? 'SetupSpace' }}</span>
                 </div>
                 <p class="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {{ $site?->tagline ?? 'Ruang inspirasi Desk Setup, Custom Keyboard, dan PC Build komunitas.' }}
+                    {{ $site?->tagline ?? 'Tempat komunitas cari inspirasi desk setup, custom keyboard, dan PC build.' }}
                 </p>
             </div>
 
             <div class="flex flex-col gap-3">
                 <h3 class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">Navigasi</h3>
                 <div class="flex flex-col gap-2 text-sm text-slate-600 dark:text-slate-300">
-                    <a href="{{ route('home') }}" class="w-fit transition hover:text-sky-600 dark:hover:text-sky-400">Home</a>
+                    <a href="{{ route('home') }}" class="w-fit transition hover:text-sky-600 dark:hover:text-sky-400">Beranda</a>
                     <a href="{{ route('profile') }}" class="w-fit transition hover:text-sky-600 dark:hover:text-sky-400">Profil Platform</a>
                     <a href="{{ route('gallery.index') }}" class="w-fit transition hover:text-sky-600 dark:hover:text-sky-400">Galeri Setup</a>
                     <a href="{{ route('article.index') }}" class="w-fit transition hover:text-sky-600 dark:hover:text-sky-400">Artikel & Panduan</a>
-                    <a href="{{ route('contact') }}" class="w-fit transition hover:text-sky-600 dark:hover:text-sky-400">Contact Us</a>
+                    <a href="{{ route('contact') }}" class="w-fit transition hover:text-sky-600 dark:hover:text-sky-400">Kontak</a>
                 </div>
             </div>
 

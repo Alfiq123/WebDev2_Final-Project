@@ -1,11 +1,11 @@
 @extends('layouts.user')
 
-@section('title', 'Artikel Saya — SetupSpace')
+@section('title', 'Artikel Saya - SetupSpace')
 @section('header', 'Artikel Saya')
 
 @section('content')
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <p class="text-sm text-slate-600 dark:text-slate-400">Tulis, simpan sebagai draft, atau publikasikan artikel dan panduan milikmu.</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Tulis artikel atau panduanmu, simpan sebagai draft atau langsung tayangkan.</p>
         <a href="{{ route('user.articles.create') }}"
            class="rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400">
             + Tulis Artikel
@@ -14,7 +14,7 @@
 
     @if ($articles->isEmpty())
         <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/40 p-16 text-center">
-            <p class="text-base font-medium text-slate-700 dark:text-slate-300">Kamu belum menulis artikel apa pun.</p>
+            <p class="text-base font-medium text-slate-700 dark:text-slate-300">Kamu belum punya artikel.</p>
             <a href="{{ route('user.articles.create') }}" class="mt-4 inline-block rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-cyan-400">
                 Tulis Artikel Pertama
             </a>
@@ -28,7 +28,7 @@
                             <th class="px-5 py-3.5">Judul</th>
                             <th class="px-5 py-3.5">Kategori</th>
                             <th class="px-5 py-3.5">Status</th>
-                            <th class="px-5 py-3.5">Dibaca</th>
+                            <th class="px-5 py-3.5">Dilihat</th>
                             <th class="px-5 py-3.5">Tanggal</th>
                             <th class="px-5 py-3.5 text-right">Aksi</th>
                         </tr>
@@ -40,7 +40,7 @@
                                 <td class="whitespace-nowrap px-5 py-4 text-slate-700 dark:text-slate-300">{{ $article->category->name }}</td>
                                 <td class="whitespace-nowrap px-5 py-4">
                                     <span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $article->status === 'published' ? 'bg-emerald-100/80 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-100/80 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300' }}">
-                                        {{ $article->status === 'published' ? 'Terbit' : 'Draft' }}
+                                        {{ $article->status === 'published' ? 'Tayang' : 'Draft' }}
                                     </span>
                                 </td>
                                 <td class="whitespace-nowrap px-5 py-4 text-slate-600 dark:text-slate-400">{{ number_format($article->views) }}</td>

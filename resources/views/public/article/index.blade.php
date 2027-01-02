@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Artikel & Panduan — ' . ($site?->site_name ?? 'SetupSpace'))
+@section('title', 'Artikel & Panduan - ' . ($site?->site_name ?? 'SetupSpace'))
 
 @section('content')
     <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -8,7 +8,7 @@
             <div>
                 <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Artikel &amp; Panduan</h1>
                 <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                    Ulasan periferal, tips merapikan meja kerja, serta panduan merakit PC dari komunitas.
+                    Review periferal, tips merapikan meja, sampai panduan merakit PC dari komunitas.
                 </p>
             </div>
 
@@ -42,8 +42,8 @@
 
         @if ($articles->isEmpty())
             <div class="mt-10 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/40 p-16 text-center">
-                <p class="text-base font-medium text-slate-700 dark:text-slate-300">Belum ada artikel yang cocok.</p>
-                <p class="mt-1 text-sm text-slate-500">Coba kata kunci atau kategori lain.</p>
+                <p class="text-base font-medium text-slate-700 dark:text-slate-300">Artikelnya tidak ketemu.</p>
+                <p class="mt-1 text-sm text-slate-500">Coba kata kunci atau kategori lain, ya.</p>
             </div>
         @else
             <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

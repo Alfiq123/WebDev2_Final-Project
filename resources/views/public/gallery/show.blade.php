@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $gallery->title . ' — ' . ($site?->site_name ?? 'SetupSpace'))
+@section('title', $gallery->title . ' - ' . ($site?->site_name ?? 'SetupSpace'))
 
 @section('content')
     @php
@@ -23,7 +23,7 @@
                              class="aspect-video w-full object-cover">
                     @else
                         <div class="flex aspect-video w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-100 dark:from-slate-800 via-slate-50 dark:via-slate-900 to-sky-100/70 dark:to-sky-950/60 text-slate-600 dark:text-slate-400">
-                            <span class="text-sm font-medium text-slate-500">Gambar belum diunggah ({{ $gallery->image }})</span>
+                            <span class="text-sm font-medium text-slate-500">Foto belum diunggah ({{ $gallery->image }})</span>
                         </div>
                     @endif
                 </div>
@@ -65,7 +65,7 @@
 
                 @if ($specLines->isNotEmpty())
                     <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6">
-                        <h2 class="text-sm font-semibold tracking-wider text-slate-600 dark:text-slate-400 uppercase">Daftar Spesifikasi</h2>
+                        <h2 class="text-sm font-semibold tracking-wider text-slate-600 dark:text-slate-400 uppercase">Spesifikasi</h2>
                         <dl class="mt-4 divide-y divide-slate-200 dark:divide-slate-800/80 text-sm">
                             @foreach ($specLines as $spec)
                                 <div class="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:justify-between sm:gap-4">

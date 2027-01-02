@@ -59,12 +59,12 @@ class ArticleController extends Controller
             'content' => ['required', 'string', 'min:30'],
             'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
-            'user_id.required' => 'Penulis wajib dipilih.',
-            'category_id.required' => 'Kategori wajib dipilih.',
-            'category_id.exists' => 'Kategori tidak valid untuk artikel.',
-            'title.required' => 'Judul artikel wajib diisi.',
-            'content.required' => 'Isi artikel wajib ditulis.',
-            'thumbnail.image' => 'Thumbnail harus berupa gambar yang valid.',
+            'user_id.required' => 'Pilih penulisnya dulu.',
+            'category_id.required' => 'Pilih kategorinya dulu.',
+            'category_id.exists' => 'Kategori ini tidak bisa dipakai untuk artikel.',
+            'title.required' => 'Judul artikel belum diisi.',
+            'content.required' => 'Isi artikel masih kosong.',
+            'thumbnail.image' => 'Thumbnail harus berupa gambar.',
             'thumbnail.mimes' => 'Format thumbnail harus JPG, JPEG, PNG, atau WEBP.',
             'thumbnail.max' => 'Ukuran thumbnail maksimal 2 MB.',
         ]);
@@ -85,7 +85,7 @@ class ArticleController extends Controller
         ]);
 
         return redirect()->route('admin.articles.index')
-            ->with('success', 'Artikel baru berhasil ditambahkan.');
+            ->with('success', 'Artikel berhasil ditambahkan.');
     }
 
     public function edit(Article $article): View
@@ -106,12 +106,12 @@ class ArticleController extends Controller
             'content' => ['required', 'string', 'min:30'],
             'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
-            'user_id.required' => 'Penulis wajib dipilih.',
-            'category_id.required' => 'Kategori wajib dipilih.',
-            'category_id.exists' => 'Kategori tidak valid untuk artikel.',
-            'title.required' => 'Judul artikel wajib diisi.',
-            'content.required' => 'Isi artikel wajib ditulis.',
-            'thumbnail.image' => 'Thumbnail harus berupa gambar yang valid.',
+            'user_id.required' => 'Pilih penulisnya dulu.',
+            'category_id.required' => 'Pilih kategorinya dulu.',
+            'category_id.exists' => 'Kategori ini tidak bisa dipakai untuk artikel.',
+            'title.required' => 'Judul artikel belum diisi.',
+            'content.required' => 'Isi artikel masih kosong.',
+            'thumbnail.image' => 'Thumbnail harus berupa gambar.',
             'thumbnail.mimes' => 'Format thumbnail harus JPG, JPEG, PNG, atau WEBP.',
             'thumbnail.max' => 'Ukuran thumbnail maksimal 2 MB.',
         ]);

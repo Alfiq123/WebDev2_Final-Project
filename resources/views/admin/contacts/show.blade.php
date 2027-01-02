@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Detail Pesan — Admin SetupSpace')
-@section('header', 'Detail Pesan Contact Us')
+@section('title', 'Detail Pesan - Admin SetupSpace')
+@section('header', 'Detail Pesan')
 
 @section('content')
     <div class="max-w-3xl">
@@ -17,7 +17,7 @@
                         Dari <strong class="text-slate-700 dark:text-slate-200">{{ $contact->name }}</strong>
                         &lt;{{ $contact->email }}&gt;
                     </p>
-                    <p class="mt-1 text-xs text-slate-500">Diterima pada {{ $contact->created_at->format('d M Y, H:i') }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Diterima {{ $contact->created_at->format('d M Y, H:i') }}</p>
                 </div>
 
                 <span class="rounded-full px-3 py-1 text-xs font-semibold {{ $contact->is_read ? 'bg-slate-200 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300' : 'bg-rose-100/80 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300' }}">

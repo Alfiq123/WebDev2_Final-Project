@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Profil — ' . ($siteProfile?->site_name ?? 'SetupSpace'))
+@section('title', 'Profil - ' . ($siteProfile?->site_name ?? 'SetupSpace'))
 
 @section('content')
     <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
@@ -17,7 +17,7 @@
                     {{ $siteProfile?->tagline ?? 'Ruang Inspirasi Desk Setup, Custom Keyboard & PC Build' }}
                 </p>
                 <p class="mt-6 whitespace-pre-line text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base">
-                    {{ $siteProfile?->about_text ?? 'Platform komunitas untuk berbagi inspirasi meja kerja, spesifikasi hardware, dan artikel edukasi seputar produktivitas.' }}
+                    {{ $siteProfile?->about_text ?? 'Tempat komunitas berbagi inspirasi meja kerja, spesifikasi hardware, dan artikel seputar produktivitas.' }}
                 </p>
             </div>
 
@@ -33,18 +33,18 @@
                 </div>
                 <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
                     <div class="text-2xl font-bold text-slate-900 dark:text-white">{{ number_format($stats['articles']) }}</div>
-                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Artikel Terbit</div>
+                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Artikel Tayang</div>
                 </div>
                 <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
                     <div class="text-2xl font-bold text-slate-900 dark:text-white">{{ number_format($stats['total_views']) }}</div>
-                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Total Pembaca Artikel</div>
+                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Total Tayangan Artikel</div>
                 </div>
             </div>
 
             {{-- Top Contributors --}}
             <div>
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white">Kontributor Teraktif</h2>
-                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Member yang paling aktif berbagi setup dan artikel di komunitas.</p>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white">Kontributor Paling Aktif</h2>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Member yang paling rajin berbagi setup dan artikel.</p>
 
                 @if ($topContributors->isEmpty())
                     <p class="mt-4 text-sm text-slate-500">Belum ada kontributor.</p>

@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'Edit Setup — SetupSpace')
+@section('title', 'Edit Setup - SetupSpace')
 @section('header', 'Edit Setup')
 
 @section('content')
@@ -45,19 +45,19 @@
                     <img id="image-preview" src="{{ asset('storage/'.$gallery->image) }}" alt="{{ $gallery->title }}"
                          class="mb-3 aspect-video max-h-60 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
                 @else
-                    <img id="image-preview" src="#" alt="Preview"
+                    <img id="image-preview" src="#" alt="Pratinjau"
                          class="mb-3 hidden aspect-video max-h-60 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
                 @endif
                 <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp"
                        class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-700 dark:text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 dark:file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-sky-700 dark:file:text-sky-300 {{ $errors->has('image') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700' }}">
-                <p class="mt-1 text-xs text-slate-500">Biarkan kosong jika tidak ingin mengganti foto.</p>
+                <p class="mt-1 text-xs text-slate-500">Kosongkan kalau tidak mau ganti foto.</p>
                 @error('image')
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label for="specs" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Daftar Spesifikasi (Opsional)</label>
+                <label for="specs" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Spesifikasi (Opsional)</label>
                 <textarea id="specs" name="specs" rows="4"
                           class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-sky-500">{{ old('specs', $gallery->specs) }}</textarea>
                 @error('specs')

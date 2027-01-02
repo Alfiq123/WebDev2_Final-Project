@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Kategori / Menu — Admin SetupSpace')
+@section('title', 'Kategori / Menu - Admin SetupSpace')
 @section('header', 'Kelola Kategori / Menu')
 
 @section('header_actions')
@@ -18,8 +18,8 @@
                     <tr>
                         <th class="px-5 py-3.5">Nama</th>
                         <th class="px-5 py-3.5">Slug</th>
-                        <th class="px-5 py-3.5">Tipe</th>
-                        <th class="px-5 py-3.5">Digunakan</th>
+                        <th class="px-5 py-3.5">Jenis</th>
+                        <th class="px-5 py-3.5">Dipakai</th>
                         <th class="px-5 py-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>

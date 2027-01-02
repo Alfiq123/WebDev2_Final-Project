@@ -33,8 +33,8 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'min:2', 'max:80'],
             'type' => ['required', Rule::in(['gallery', 'article', 'all'])],
         ], [
-            'name.required' => 'Nama kategori wajib diisi.',
-            'type.required' => 'Tipe kategori wajib dipilih.',
+            'name.required' => 'Nama kategori belum diisi.',
+            'type.required' => 'Pilih jenis kategorinya dulu.',
         ]);
 
         Category::query()->create([
@@ -44,7 +44,7 @@ class CategoryController extends Controller
         ]);
 
         return redirect()->route('admin.categories.index')
-            ->with('success', 'Kategori baru berhasil ditambahkan.');
+            ->with('success', 'Kategori berhasil ditambahkan.');
     }
 
     public function edit(Category $category): View
@@ -58,8 +58,8 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'min:2', 'max:80'],
             'type' => ['required', Rule::in(['gallery', 'article', 'all'])],
         ], [
-            'name.required' => 'Nama kategori wajib diisi.',
-            'type.required' => 'Tipe kategori wajib dipilih.',
+            'name.required' => 'Nama kategori belum diisi.',
+            'type.required' => 'Pilih jenis kategorinya dulu.',
         ]);
 
         $data = [
@@ -81,7 +81,7 @@ class CategoryController extends Controller
     {
         if ($category->galleries()->exists() || $category->articles()->exists()) {
             return redirect()->route('admin.categories.index')
-                ->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh galeri atau artikel.');
+                ->with('error', 'Kategori ini masih dipakai di galeri atau artikel, jadi belum bisa dihapus.');
         }
 
         $category->delete();

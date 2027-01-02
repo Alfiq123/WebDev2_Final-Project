@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', ($siteProfile?->site_name ?? 'SetupSpace') . ' — Showcase Desk Setup, Custom Keyboard & PC Build')
+@section('title', ($siteProfile?->site_name ?? 'SetupSpace') . ' - Showcase Desk Setup, Custom Keyboard & PC Build')
 
 @section('content')
     {{-- Hero Section --}}
@@ -10,16 +10,16 @@
             <div class="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
                 <span class="inline-flex items-center gap-2 rounded-full border border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10 px-3.5 py-1 text-xs font-medium text-sky-700 dark:text-sky-300">
                     <span class="size-1.5 rounded-full bg-sky-400"></span>
-                    Komunitas Desk Setup &amp; Hardware Enthusiast
+                    Komunitas Pencinta Desk Setup &amp; Hardware
                 </span>
 
                 <h1 class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
-                    Temukan &amp; Pamerkan
-                    <span class="bg-gradient-to-r from-sky-600 dark:from-sky-400 to-cyan-600 dark:to-cyan-300 bg-clip-text text-transparent">Setup Impianmu</span>
+                    Cari Inspirasi, Pamerkan
+                    <span class="bg-gradient-to-r from-sky-600 dark:from-sky-400 to-cyan-600 dark:to-cyan-300 bg-clip-text text-transparent">Setup Andalanmu</span>
                 </h1>
 
                 <p class="max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
-                    {{ $siteProfile?->tagline ?? 'Ruang inspirasi Desk Setup, Custom Keyboard, dan PC Build beserta daftar spesifikasi lengkap dan panduan dari komunitas.' }}
+                    {{ $siteProfile?->tagline ?? 'Cari inspirasi desk setup, custom keyboard, dan PC build, lengkap dengan spesifikasi dan panduan dari komunitas.' }}
                 </p>
 
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -53,7 +53,7 @@
                 </div>
                 <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 text-center">
                     <div class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">{{ number_format($stats['members']) }}</div>
-                    <div class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">Member Aktif</div>
+                    <div class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">Member</div>
                 </div>
                 <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 text-center">
                     <div class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">{{ number_format($stats['categories']) }}</div>
@@ -66,7 +66,7 @@
     {{-- Kategori Cepat --}}
     <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Jelajahi Berdasarkan Kategori</h2>
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Jelajahi per Kategori</h2>
             <div class="flex flex-wrap gap-2">
                 @foreach ($categories as $category)
                     <a href="{{ route('gallery.index', ['kategori' => $category->slug]) }}"
@@ -84,7 +84,7 @@
         <div class="mb-8 flex items-end justify-between gap-4">
             <div>
                 <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Setup Terbaru</h2>
-                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Inspirasi meja kerja, custom keyboard, dan rakitan PC terbaru dari member.</p>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Meja kerja, custom keyboard, dan rakitan PC terbaru dari para member.</p>
             </div>
             <a href="{{ route('gallery.index') }}" class="shrink-0 text-sm font-medium text-sky-600 dark:text-sky-400 transition hover:text-sky-700 dark:hover:text-sky-300">
                 Lihat semua &rarr;
@@ -109,7 +109,7 @@
         <div class="mb-8 flex items-end justify-between gap-4">
             <div>
                 <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Artikel &amp; Panduan Terbaru</h2>
-                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Tips cable management, pemilihan switch, hingga kesalahan umum merakit PC.</p>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Dari cara merapikan kabel, memilih switch, sampai kesalahan saat merakit PC.</p>
             </div>
             <a href="{{ route('article.index') }}" class="shrink-0 text-sm font-medium text-cyan-600 dark:text-cyan-400 transition hover:text-cyan-700 dark:hover:text-cyan-300">
                 Lihat semua &rarr;
@@ -118,7 +118,7 @@
 
         @if ($latestArticles->isEmpty())
             <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/40 p-12 text-center text-sm text-slate-600 dark:text-slate-400">
-                Belum ada artikel yang dipublikasikan.
+                Belum ada artikel.
             </div>
         @else
             <div class="grid gap-6 md:grid-cols-3">
@@ -133,9 +133,9 @@
     <section class="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
         <div class="flex flex-col items-center justify-between gap-6 rounded-3xl border border-sky-200 dark:border-sky-500/20 bg-gradient-to-r from-sky-50 via-white to-cyan-50/70 dark:from-slate-900 dark:via-sky-950/50 dark:to-slate-900 p-8 text-center md:flex-row md:p-12 md:text-left">
             <div class="max-w-xl">
-                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Punya setup meja kerja yang ingin dibagikan?</h2>
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Punya setup yang mau dipamerkan?</h2>
                 <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    Daftar gratis untuk mengunggah galeri setup lengkap dengan daftar spesifikasinya, serta menulis artikel ulasan periferal favoritmu.
+                    Daftar gratis, lalu upload foto setup beserta spesifikasinya atau tulis review periferal favoritmu.
                 </p>
             </div>
             <div class="flex shrink-0 flex-wrap gap-3">
@@ -144,7 +144,7 @@
                     Daftar Sekarang
                 </a>
                 <a href="{{ route('contact') }}"
-                   class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 transition hover:border-slate-400 dark:hover:border-slate-500">
+                   class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 transition hover:border-slate-400 dark:hover:border-slate-500">
                     Hubungi Kami
                 </a>
             </div>

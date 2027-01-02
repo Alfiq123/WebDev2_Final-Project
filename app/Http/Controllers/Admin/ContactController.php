@@ -46,7 +46,7 @@ class ContactController extends Controller
     {
         $contact->update(['is_read' => !$contact->is_read]);
 
-        return back()->with('success', 'Status baca pesan berhasil diubah.');
+        return back()->with('success', 'Status pesan berhasil diubah.');
     }
 
     public function destroy(Contact $contact): RedirectResponse

@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit User — Admin SetupSpace')
-@section('header', 'Edit User: ' . $user->name)
+@section('title', 'Edit Pengguna - Admin SetupSpace')
+@section('header', 'Edit Pengguna: ' . $user->name)
 
 @section('content')
     @php
@@ -37,7 +37,7 @@
                     <input type="text" id="phone" name="phone" value="{{ old('phone', $user->phone) }}"
                            maxlength="14" inputmode="numeric" placeholder="xxxx-xxxx-xxxx"
                            class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('phone') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
-                    <p class="mt-1 text-[11px] text-slate-500">Format 12 digit (xxxx-xxxx-xxxx).</p>
+                    <p class="mt-1 text-[11px] text-slate-500">12 angka (xxxx-xxxx-xxxx).</p>
                     @error('phone')
                         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
@@ -56,11 +56,11 @@
                     <label for="role" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Role</label>
                     <select id="role" name="role"
                             class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('role') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
-                        <option value="user" @selected(old('role', $user->role) === 'user')>User (Member)</option>
+                        <option value="user" @selected(old('role', $user->role) === 'user')>Member</option>
                         <option value="admin" @selected(old('role', $user->role) === 'admin')>Admin</option>
                     </select>
                     @if ($user->id === auth()->id())
-                        <p class="mt-1 text-[11px] text-amber-700 dark:text-amber-400/90">Role akun sendiri tidak bisa diturunkan ke User.</p>
+                        <p class="mt-1 text-[11px] text-amber-700 dark:text-amber-400/90">Kamu tidak bisa mengubah role akunmu sendiri menjadi Member.</p>
                     @endif
                     @error('role')
                         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -74,7 +74,7 @@
                             <img id="photo-preview" src="{{ asset('storage/'.$user->photo) }}" alt="{{ $user->name }}"
                                  class="size-12 shrink-0 rounded-full border border-slate-300 dark:border-slate-700 object-cover">
                         @else
-                            <img id="photo-preview" src="#" alt="Preview"
+                            <img id="photo-preview" src="#" alt="Pratinjau"
                                  class="hidden size-12 shrink-0 rounded-full border border-slate-300 dark:border-slate-700 object-cover">
                         @endif
                         <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp"
@@ -88,7 +88,7 @@
                 <div>
                     <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Password Baru (Opsional)</label>
                     <input type="password" id="password" name="password"
-                           placeholder="Kosongkan jika tidak diubah"
+                           placeholder="Kosongkan kalau tidak diganti"
                            class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('password') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
                     @error('password')
                         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>

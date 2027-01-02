@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Kategori — Admin SetupSpace')
+@section('title', 'Edit Kategori - Admin SetupSpace')
 @section('header', 'Edit Kategori')
 
 @section('content')
@@ -13,14 +13,14 @@
                 <label for="name" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Nama Kategori</label>
                 <input type="text" id="name" name="name" value="{{ old('name', $category->name) }}"
                        class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('name') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
-                <p class="mt-1 text-xs text-slate-500">Slug saat ini: <code>{{ $category->slug }}</code> (otomatis diperbarui jika nama diubah).</p>
+                <p class="mt-1 text-xs text-slate-500">Slug saat ini: <code>{{ $category->slug }}</code> (ikut berubah kalau nama diganti).</p>
                 @error('name')
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label for="type" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Tipe Penggunaan</label>
+                <label for="type" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Dipakai Untuk</label>
                 <select id="type" name="type"
                         class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('type') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
                     <option value="all" @selected(old('type', $category->type) === 'all')>Galeri &amp; Artikel</option>

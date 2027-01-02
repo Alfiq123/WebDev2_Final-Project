@@ -1,11 +1,11 @@
 @extends('layouts.user')
 
-@section('title', 'Galeri Saya — SetupSpace')
+@section('title', 'Galeri Saya - SetupSpace')
 @section('header', 'Galeri Saya')
 
 @section('content')
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <p class="text-sm text-slate-600 dark:text-slate-400">Kelola semua foto Desk Setup, Custom Keyboard, dan PC Build milikmu.</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Kelola semua foto setup, keyboard, dan PC build milikmu.</p>
         <a href="{{ route('user.galleries.create') }}"
            class="rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
             + Tambah Setup
@@ -14,7 +14,7 @@
 
     @if ($galleries->isEmpty())
         <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/40 p-16 text-center">
-            <p class="text-base font-medium text-slate-700 dark:text-slate-300">Kamu belum mengunggah setup apa pun.</p>
+            <p class="text-base font-medium text-slate-700 dark:text-slate-300">Kamu belum upload setup.</p>
             <a href="{{ route('user.galleries.create') }}" class="mt-4 inline-block rounded-xl bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-400">
                 Upload Setup Pertama
             </a>
@@ -31,7 +31,7 @@
                             <img src="{{ asset('storage/'.$gallery->image) }}" alt="{{ $gallery->title }}" class="size-full object-cover">
                         @else
                             <div class="flex size-full items-center justify-center bg-gradient-to-br from-slate-100 dark:from-slate-800 to-sky-100/70 dark:to-sky-950/60 text-xs text-slate-500">
-                                Tanpa preview gambar
+                                Belum ada foto
                             </div>
                         @endif
                         <span class="absolute top-3 left-3 rounded-full bg-slate-950/80 px-2.5 py-0.5 text-xs font-medium text-sky-200 backdrop-blur-sm">

@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard & Laporan — Admin SetupSpace')
-@section('header', 'Dashboard & Laporan Website')
+@section('title', 'Dashboard & Laporan - Admin SetupSpace')
+@section('header', 'Dashboard & Laporan')
 
 @section('header_actions')
     <button type="button" onclick="window.print()"
@@ -21,7 +21,7 @@
         {{-- Kartu Statistik Laporan --}}
         <section class="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 print:border-slate-300 print:bg-white">
-                <div class="text-xs font-medium text-slate-600 dark:text-slate-400 print:text-slate-600">Total User ({{ $stats['total_members'] }} Member)</div>
+                <div class="text-xs font-medium text-slate-600 dark:text-slate-400 print:text-slate-600">Total Pengguna ({{ $stats['total_members'] }} Member)</div>
                 <div class="mt-2 text-3xl font-bold text-slate-900 dark:text-white print:text-slate-900">{{ number_format($stats['total_users']) }}</div>
             </div>
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 print:border-slate-300 print:bg-white">
@@ -29,11 +29,11 @@
                 <div class="mt-2 text-3xl font-bold text-sky-600 dark:text-sky-400 print:text-slate-900">{{ number_format($stats['total_galleries']) }}</div>
             </div>
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 print:border-slate-300 print:bg-white">
-                <div class="text-xs font-medium text-slate-600 dark:text-slate-400 print:text-slate-600">Artikel ({{ $stats['published_articles'] }} Terbit / {{ $stats['draft_articles'] }} Draft)</div>
+                <div class="text-xs font-medium text-slate-600 dark:text-slate-400 print:text-slate-600">Artikel ({{ $stats['published_articles'] }} Tayang / {{ $stats['draft_articles'] }} Draft)</div>
                 <div class="mt-2 text-3xl font-bold text-cyan-600 dark:text-cyan-400 print:text-slate-900">{{ number_format($stats['total_articles']) }}</div>
             </div>
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 print:border-slate-300 print:bg-white">
-                <div class="text-xs font-medium text-slate-600 dark:text-slate-400 print:text-slate-600">Total Pembaca / {{ $stats['unread_contacts'] }} Pesan Baru</div>
+                <div class="text-xs font-medium text-slate-600 dark:text-slate-400 print:text-slate-600">Total Tayangan / {{ $stats['unread_contacts'] }} Pesan Baru</div>
                 <div class="mt-2 text-3xl font-bold text-amber-600 dark:text-amber-400 print:text-slate-900">{{ number_format($stats['total_views']) }}</div>
             </div>
         </section>
@@ -41,16 +41,16 @@
         {{-- Grafik --}}
         <section class="grid gap-6 lg:grid-cols-3">
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 lg:col-span-2 print:border-slate-300 print:bg-white">
-                <h2 class="text-sm font-semibold text-slate-900 dark:text-white print:text-slate-900">Konten Baru 6 Bulan Terakhir</h2>
-                <p class="mt-0.5 text-xs text-slate-500">Perbandingan unggahan Galeri &amp; Artikel per bulan.</p>
+                <h2 class="text-sm font-semibold text-slate-900 dark:text-white print:text-slate-900">Konten 6 Bulan Terakhir</h2>
+                <p class="mt-0.5 text-xs text-slate-500">Jumlah galeri dan artikel yang diunggah tiap bulan.</p>
                 <div class="relative mt-4 h-72">
                     <canvas id="monthlyChart"></canvas>
                 </div>
             </div>
 
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 print:border-slate-300 print:bg-white">
-                <h2 class="text-sm font-semibold text-slate-900 dark:text-white print:text-slate-900">Distribusi per Kategori</h2>
-                <p class="mt-0.5 text-xs text-slate-500">Gabungan jumlah Galeri &amp; Artikel.</p>
+                <h2 class="text-sm font-semibold text-slate-900 dark:text-white print:text-slate-900">Konten per Kategori</h2>
+                <p class="mt-0.5 text-xs text-slate-500">Total galeri dan artikel di tiap kategori.</p>
                 <div class="relative mt-4 h-72">
                     <canvas id="categoryChart"></canvas>
                 </div>
@@ -70,7 +70,7 @@
                             <tr>
                                 <th class="px-5 py-3">Judul</th>
                                 <th class="px-5 py-3">Penulis</th>
-                                <th class="px-5 py-3 text-right">Dibaca</th>
+                                <th class="px-5 py-3 text-right">Dilihat</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-200 dark:divide-slate-800/80 print:divide-slate-200">
@@ -92,8 +92,8 @@
 
             <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 print:border-slate-300 print:bg-white">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-4 print:border-slate-300">
-                    <h2 class="text-sm font-semibold text-slate-900 dark:text-white print:text-slate-900">5 User Terbaru</h2>
-                    <a href="{{ route('admin.users.index') }}" class="text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline print:hidden">Kelola user &rarr;</a>
+                    <h2 class="text-sm font-semibold text-slate-900 dark:text-white print:text-slate-900">5 Pengguna Terbaru</h2>
+                    <a href="{{ route('admin.users.index') }}" class="text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline print:hidden">Kelola pengguna &rarr;</a>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
@@ -122,7 +122,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="3" class="px-5 py-6 text-center text-slate-500">Belum ada user.</td>
+                                    <td colspan="3" class="px-5 py-6 text-center text-slate-500">Belum ada pengguna.</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -134,8 +134,8 @@
         {{-- Pesan Contact Terbaru --}}
         <section class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 print:hidden">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-4">
-                <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Pesan Contact Us Terbaru</h2>
-                <a href="{{ route('admin.contacts.index') }}" class="text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline">Buka kotak masuk &rarr;</a>
+                <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Pesan Masuk Terbaru</h2>
+                <a href="{{ route('admin.contacts.index') }}" class="text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline">Buka pesan masuk &rarr;</a>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">

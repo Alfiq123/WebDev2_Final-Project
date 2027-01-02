@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah User — Admin SetupSpace')
-@section('header', 'Tambah User Baru')
+@section('title', 'Tambah Pengguna - Admin SetupSpace')
+@section('header', 'Tambah Pengguna')
 
 @section('content')
     <div class="max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8">
@@ -33,7 +33,7 @@
                     <input type="text" id="phone" name="phone" value="{{ old('phone') }}"
                            maxlength="14" inputmode="numeric" placeholder="xxxx-xxxx-xxxx"
                            class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('phone') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
-                    <p class="mt-1 text-[11px] text-slate-500">Format 12 digit (xxxx-xxxx-xxxx).</p>
+                    <p class="mt-1 text-[11px] text-slate-500">12 angka (xxxx-xxxx-xxxx).</p>
                     @error('phone')
                         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
@@ -53,7 +53,7 @@
                     <label for="role" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Role</label>
                     <select id="role" name="role"
                             class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('role') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
-                        <option value="user" @selected(old('role', 'user') === 'user')>User (Member)</option>
+                        <option value="user" @selected(old('role', 'user') === 'user')>Member</option>
                         <option value="admin" @selected(old('role') === 'admin')>Admin</option>
                     </select>
                     @error('role')
@@ -68,7 +68,7 @@
                     @error('photo')
                         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
-                    <img id="photo-preview" src="#" alt="Preview" class="mt-2 hidden size-14 rounded-full border border-slate-300 dark:border-slate-700 object-cover">
+                    <img id="photo-preview" src="#" alt="Pratinjau" class="mt-2 hidden size-14 rounded-full border border-slate-300 dark:border-slate-700 object-cover">
                 </div>
 
                 <div>
@@ -98,7 +98,7 @@
 
             <div class="flex flex-wrap gap-3 pt-2">
                 <button type="submit" class="rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-400">
-                    Simpan User
+                    Simpan Pengguna
                 </button>
                 <a href="{{ route('admin.users.index') }}" class="rounded-xl border border-slate-300 dark:border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
                     Batal

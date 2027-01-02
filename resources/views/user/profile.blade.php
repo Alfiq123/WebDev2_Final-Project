@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'Edit Profil — SetupSpace')
+@section('title', 'Edit Profil - SetupSpace')
 @section('header', 'Edit Profil')
 
 @section('content')
@@ -12,7 +12,7 @@
         {{-- Form Edit Biodata --}}
         <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 lg:col-span-2">
             <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Informasi Profil</h2>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Perbarui data diri dan foto profil akun kamu.</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Ubah data diri dan foto profilmu.</p>
 
             <form action="{{ route('user.profile.update') }}" method="POST" enctype="multipart/form-data" class="mt-6 flex flex-col gap-5" novalidate>
                 @csrf
@@ -26,7 +26,7 @@
                         <span id="avatar-fallback" class="flex size-16 items-center justify-center rounded-full bg-sky-100 dark:bg-sky-500/20 text-xl font-bold text-sky-700 dark:text-sky-300">
                             {{ strtoupper(substr($user->name, 0, 1)) }}
                         </span>
-                        <img id="avatar-preview" src="#" alt="Preview"
+                        <img id="avatar-preview" src="#" alt="Pratinjau"
                              class="hidden size-16 rounded-full border border-slate-300 dark:border-slate-700 object-cover">
                     @endif
                     <div class="grow">
@@ -64,7 +64,7 @@
                         <input type="text" id="phone" name="phone" value="{{ old('phone', $user->phone) }}"
                                maxlength="14" inputmode="numeric" placeholder="xxxx-xxxx-xxxx"
                                class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('phone') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-sky-500' }}">
-                        <p class="mt-1 text-[11px] text-slate-500">Format 12 digit (xxxx-xxxx-xxxx).</p>
+                        <p class="mt-1 text-[11px] text-slate-500">12 angka (xxxx-xxxx-xxxx).</p>
                         @error('phone')
                             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                         @enderror
@@ -99,14 +99,14 @@
         {{-- Form Ganti Password --}}
         <section class="h-fit rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6">
             <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Ganti Password</h2>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Kosongkan form ini jika tidak ingin mengganti password.</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Isi hanya kalau mau ganti password.</p>
 
             <form action="{{ route('user.profile.password') }}" method="POST" class="mt-6 flex flex-col gap-4" novalidate>
                 @csrf
                 @method('PUT')
 
                 <div>
-                    <label for="current_password" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Password Saat Ini</label>
+                    <label for="current_password" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Password Lama</label>
                     <input type="password" id="current_password" name="current_password"
                            class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('current_password') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-sky-500' }}">
                     @error('current_password')
@@ -131,7 +131,7 @@
 
                 <button type="submit"
                         class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white transition hover:border-sky-500/60 hover:bg-slate-200 dark:hover:bg-slate-700">
-                    Perbarui Password
+                    Ganti Password
                 </button>
             </form>
         </section>

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Contact Us — ' . ($site?->site_name ?? 'SetupSpace'))
+@section('title', 'Kontak - ' . ($site?->site_name ?? 'SetupSpace'))
 
 @section('content')
     <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -11,9 +11,9 @@
                     <span class="inline-block rounded-full bg-sky-50 dark:bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-700 dark:text-sky-300">
                         Hubungi Kami
                     </span>
-                    <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Contact Us</h1>
+                    <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Kontak</h1>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                        Punya pertanyaan, saran kategori baru, kendala upload, atau ide kolaborasi komunitas? Kirim pesan langsung kepada tim kami.
+                        Ada pertanyaan, usul kategori baru, gagal upload, atau mau ajak kolaborasi? Kirim saja pesanmu ke kami.
                     </p>
                 </div>
 
@@ -79,7 +79,7 @@
                     <div>
                         <label for="message" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Pesan</label>
                         <textarea id="message" name="message" rows="5"
-                                  placeholder="Tuliskan pesanmu secara lengkap..."
+                                  placeholder="Tulis pesanmu di sini..."
                                   class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none transition {{ $errors->has('message') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-sky-500' }}">{{ old('message') }}</textarea>
                         @error('message')
                             <p class="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>

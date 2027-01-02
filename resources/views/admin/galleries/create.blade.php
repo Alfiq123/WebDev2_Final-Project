@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Galeri — Admin SetupSpace')
-@section('header', 'Tambah Galeri Baru')
+@section('title', 'Tambah Galeri - Admin SetupSpace')
+@section('header', 'Tambah Galeri')
 
 @section('content')
     <div class="max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8">
@@ -56,11 +56,11 @@
                 @error('image')
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                 @enderror
-                <img id="image-preview" src="#" alt="Preview" class="mt-3 hidden aspect-video max-h-56 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
+                <img id="image-preview" src="#" alt="Pratinjau" class="mt-3 hidden aspect-video max-h-56 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
             </div>
 
             <div>
-                <label for="specs" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Daftar Spesifikasi (Opsional)</label>
+                <label for="specs" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Spesifikasi (Opsional)</label>
                 <textarea id="specs" name="specs" rows="4"
                           placeholder="Monitor: LG 27&quot; 4K&#10;Keyboard: Keychron Q1 Pro"
                           class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-amber-500">{{ old('specs') }}</textarea>

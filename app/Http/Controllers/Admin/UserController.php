@@ -60,21 +60,21 @@ class UserController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
-            'name.required' => 'Nama lengkap wajib diisi.',
-            'npm.required' => 'NPM / Member ID wajib diisi.',
+            'name.required' => 'Nama lengkap belum diisi.',
+            'npm.required' => 'NPM / Member ID belum diisi.',
             'npm.unique' => 'NPM / Member ID sudah terdaftar.',
-            'address.required' => 'Alamat wajib diisi.',
-            'phone.required' => 'Nomor telepon wajib diisi.',
-            'phone.regex' => 'Format telepon wajib xxxx-xxxx-xxxx (12 digit angka).',
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.regex' => 'Format email wajib seperti xxx@xxx.xxx.',
-            'email.unique' => 'Email sudah terdaftar.',
-            'role.required' => 'Role wajib dipilih.',
-            'password.required' => 'Password wajib diisi.',
+            'address.required' => 'Alamat belum diisi.',
+            'phone.required' => 'Nomor telepon belum diisi.',
+            'phone.regex' => 'Nomor telepon harus 12 angka dengan format xxxx-xxxx-xxxx.',
+            'email.required' => 'Email belum diisi.',
+            'email.email' => 'Format email salah.',
+            'email.regex' => 'Tulis email seperti nama@domain.com.',
+            'email.unique' => 'Email ini sudah terdaftar.',
+            'role.required' => 'Pilih role dulu.',
+            'password.required' => 'Password belum diisi.',
             'password.min' => 'Password minimal 8 karakter.',
-            'password.confirmed' => 'Konfirmasi password tidak sama.',
-            'photo.image' => 'File harus berupa gambar yang valid.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'photo.image' => 'File yang dipilih harus berupa gambar.',
             'photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
             'photo.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
@@ -95,7 +95,7 @@ class UserController extends Controller
         ]);
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'User baru berhasil ditambahkan.');
+            ->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
     public function edit(User $user): View
@@ -122,26 +122,26 @@ class UserController extends Controller
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
-            'name.required' => 'Nama lengkap wajib diisi.',
-            'npm.required' => 'NPM / Member ID wajib diisi.',
-            'npm.unique' => 'NPM / Member ID sudah dipakai akun lain.',
-            'address.required' => 'Alamat wajib diisi.',
-            'phone.required' => 'Nomor telepon wajib diisi.',
-            'phone.regex' => 'Format telepon wajib xxxx-xxxx-xxxx (12 digit angka).',
-            'email.required' => 'Email wajib diisi.',
-            'email.regex' => 'Format email wajib seperti xxx@xxx.xxx.',
-            'email.unique' => 'Email sudah dipakai akun lain.',
-            'role.required' => 'Role wajib dipilih.',
+            'name.required' => 'Nama lengkap belum diisi.',
+            'npm.required' => 'NPM / Member ID belum diisi.',
+            'npm.unique' => 'NPM / Member ID ini sudah dipakai akun lain.',
+            'address.required' => 'Alamat belum diisi.',
+            'phone.required' => 'Nomor telepon belum diisi.',
+            'phone.regex' => 'Nomor telepon harus 12 angka dengan format xxxx-xxxx-xxxx.',
+            'email.required' => 'Email belum diisi.',
+            'email.regex' => 'Tulis email seperti nama@domain.com.',
+            'email.unique' => 'Email ini sudah dipakai akun lain.',
+            'role.required' => 'Pilih role dulu.',
             'password.min' => 'Password baru minimal 8 karakter.',
-            'password.confirmed' => 'Konfirmasi password baru tidak sama.',
-            'photo.image' => 'File harus berupa gambar yang valid.',
+            'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
+            'photo.image' => 'File yang dipilih harus berupa gambar.',
             'photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
             'photo.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
 
         if ($user->id === $request->user()->id && $validated['role'] !== 'admin') {
             return back()
-                ->withErrors(['role' => 'Anda tidak dapat menurunkan role akun Anda sendiri.'])
+                ->withErrors(['role' => 'Kamu tidak bisa menurunkan role akunmu sendiri.'])
                 ->withInput();
         }
 
@@ -169,14 +169,14 @@ class UserController extends Controller
         $user->update($data);
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'Data user berhasil diperbarui.');
+            ->with('success', 'Data pengguna berhasil diperbarui.');
     }
 
     public function destroy(Request $request, User $user): RedirectResponse
     {
         if ($user->id === $request->user()->id) {
             return redirect()->route('admin.users.index')
-                ->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
+                ->with('error', 'Kamu tidak bisa menghapus akunmu sendiri.');
         }
 
         // Bersihkan seluruh file gambar milik user sebelum cascade delete DB
@@ -199,6 +199,6 @@ class UserController extends Controller
         $user->delete();
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'User beserta seluruh karyanya berhasil dihapus.');
+            ->with('success', 'Pengguna beserta semua karyanya berhasil dihapus.');
     }
 }

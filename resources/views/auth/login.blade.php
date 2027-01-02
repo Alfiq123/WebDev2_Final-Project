@@ -1,16 +1,16 @@
 @extends('layouts.public')
 
-@section('title', 'Login — ' . ($site?->site_name ?? 'SetupSpace'))
+@section('title', 'Masuk - ' . ($site?->site_name ?? 'SetupSpace'))
 
 @section('content')
     <section class="mx-auto flex max-w-md flex-col px-4 py-16 sm:px-6">
         <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-7 shadow-2xl shadow-slate-200/80 dark:shadow-slate-950/60 sm:p-9">
             <div class="mb-6">
                 <span class="inline-block rounded-full bg-sky-50 dark:bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-700 dark:text-sky-300">
-                    Area Member &amp; Admin
+                    Khusus Member &amp; Admin
                 </span>
                 <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Masuk ke {{ $site?->site_name ?? 'SetupSpace' }}</h1>
-                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Masuk untuk membagikan Desk Setup dan artikelmu.</p>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Masuk untuk berbagi setup dan artikelmu.</p>
             </div>
 
             @if (session('success'))
@@ -55,7 +55,7 @@
 
                 <button type="submit"
                         class="mt-2 w-full rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400">
-                    Login
+                    Masuk
                 </button>
             </form>
 

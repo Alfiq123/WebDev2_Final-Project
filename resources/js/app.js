@@ -22,7 +22,7 @@ function setStoredTheme(theme) {
 
 function syncThemeToggleButtons() {
     const isDark = getCurrentTheme() === 'dark';
-    const label = isDark ? 'Beralih ke Light Mode' : 'Beralih ke Dark Mode';
+    const label = isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
 
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
         button.setAttribute('aria-pressed', String(isDark));

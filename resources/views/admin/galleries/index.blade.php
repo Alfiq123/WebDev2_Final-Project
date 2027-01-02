@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Galeri — Admin SetupSpace')
-@section('header', 'Kelola Galeri (Picture)')
+@section('title', 'Kelola Galeri - Admin SetupSpace')
+@section('header', 'Kelola Galeri')
 
 @section('header_actions')
     <a href="{{ route('admin.galleries.create') }}"
@@ -13,7 +13,7 @@
 @section('content')
     <form action="{{ route('admin.galleries.index') }}" method="GET" class="mb-6 flex flex-wrap gap-3">
         <input type="search" name="q" value="{{ $search }}"
-               placeholder="Cari judul atau nama pemilik..."
+               placeholder="Cari judul atau pemilik..."
                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-amber-500 sm:w-72">
         <select name="category_id"
                 class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-amber-500">
@@ -94,7 +94,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">Belum ada data galeri.</td>
+                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">Belum ada galeri.</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -223,14 +223,14 @@ class PublicController extends Controller
             'subject' => ['required', 'string', 'min:3', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:2000'],
         ], [
-            'name.required' => 'Nama wajib diisi.',
+            'name.required' => 'Nama belum diisi.',
             'name.min' => 'Nama minimal 3 karakter.',
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.regex' => 'Format email wajib seperti xxx@xxx.xxx.',
-            'subject.required' => 'Subjek pesan wajib diisi.',
+            'email.required' => 'Email belum diisi.',
+            'email.email' => 'Format email salah.',
+            'email.regex' => 'Tulis email seperti nama@domain.com.',
+            'subject.required' => 'Subjek belum diisi.',
             'subject.min' => 'Subjek minimal 3 karakter.',
-            'message.required' => 'Isi pesan wajib diisi.',
+            'message.required' => 'Pesan masih kosong.',
             'message.min' => 'Pesan minimal 10 karakter.',
         ]);
 
@@ -240,6 +240,6 @@ class PublicController extends Controller
         ]);
 
         return redirect()->route('contact')
-            ->with('success', 'Terima kasih! Pesan kamu sudah masuk dan akan segera ditinjau oleh admin.');
+            ->with('success', 'Terima kasih! Pesanmu sudah terkirim dan akan segera dibaca admin.');
     }
 }

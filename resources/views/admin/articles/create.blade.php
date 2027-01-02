@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Artikel — Admin SetupSpace')
-@section('header', 'Tambah Artikel Baru')
+@section('title', 'Tambah Artikel - Admin SetupSpace')
+@section('header', 'Tambah Artikel')
 
 @section('content')
     <div class="max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8">
@@ -49,7 +49,7 @@
                     <label for="status" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Status</label>
                     <select id="status" name="status"
                             class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('status') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
-                        <option value="published" @selected(old('status', 'published') === 'published')>Terbit</option>
+                        <option value="published" @selected(old('status', 'published') === 'published')>Tayang</option>
                         <option value="draft" @selected(old('status') === 'draft')>Draft</option>
                     </select>
                     @error('status')
@@ -65,7 +65,7 @@
                 @error('thumbnail')
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                 @enderror
-                <img id="thumbnail-preview" src="#" alt="Preview" class="mt-3 hidden aspect-video max-h-52 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
+                <img id="thumbnail-preview" src="#" alt="Pratinjau" class="mt-3 hidden aspect-video max-h-52 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
             </div>
 
             <div>

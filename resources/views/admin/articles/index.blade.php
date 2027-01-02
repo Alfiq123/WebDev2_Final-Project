@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Artikel — Admin SetupSpace')
+@section('title', 'Kelola Artikel - Admin SetupSpace')
 @section('header', 'Kelola Artikel')
 
 @section('header_actions')
@@ -25,7 +25,7 @@
         <select name="status"
                 class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-amber-500">
             <option value="">Semua Status</option>
-            <option value="published" @selected($status === 'published')>Terbit</option>
+            <option value="published" @selected($status === 'published')>Tayang</option>
             <option value="draft" @selected($status === 'draft')>Draft</option>
         </select>
         <button type="submit" class="rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
@@ -45,7 +45,7 @@
                         <th class="px-5 py-3.5">Penulis</th>
                         <th class="px-5 py-3.5">Kategori</th>
                         <th class="px-5 py-3.5">Status</th>
-                        <th class="px-5 py-3.5">Dibaca</th>
+                        <th class="px-5 py-3.5">Dilihat</th>
                         <th class="px-5 py-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
@@ -57,7 +57,7 @@
                             <td class="whitespace-nowrap px-5 py-4 text-xs text-slate-700 dark:text-slate-300">{{ $article->category->name }}</td>
                             <td class="whitespace-nowrap px-5 py-4">
                                 <span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $article->status === 'published' ? 'bg-emerald-100/80 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-100/80 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300' }}">
-                                    {{ $article->status === 'published' ? 'Terbit' : 'Draft' }}
+                                    {{ $article->status === 'published' ? 'Tayang' : 'Draft' }}
                                 </span>
                             </td>
                             <td class="whitespace-nowrap px-5 py-4 text-xs text-slate-600 dark:text-slate-400">{{ number_format($article->views) }}</td>
@@ -86,7 +86,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-5 py-12 text-center text-slate-500">Belum ada data artikel.</td>
+                            <td colspan="6" class="px-5 py-12 text-center text-slate-500">Belum ada artikel.</td>
                         </tr>
                     @endforelse
                 </tbody>

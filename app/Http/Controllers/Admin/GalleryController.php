@@ -61,13 +61,13 @@ class GalleryController extends Controller
             'description' => ['required', 'string', 'min:10', 'max:3000'],
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
-            'user_id.required' => 'Pemilik setup wajib dipilih.',
-            'category_id.required' => 'Kategori wajib dipilih.',
-            'category_id.exists' => 'Kategori tidak valid untuk galeri.',
-            'title.required' => 'Judul setup wajib diisi.',
-            'description.required' => 'Deskripsi wajib diisi.',
-            'image.required' => 'Foto setup wajib diunggah.',
-            'image.image' => 'File harus berupa gambar yang valid.',
+            'user_id.required' => 'Pilih pemilik setup dulu.',
+            'category_id.required' => 'Pilih kategorinya dulu.',
+            'category_id.exists' => 'Kategori ini tidak bisa dipakai untuk galeri.',
+            'title.required' => 'Judul setup belum diisi.',
+            'description.required' => 'Deskripsi belum diisi.',
+            'image.required' => 'Foto setup belum dipilih.',
+            'image.image' => 'File yang dipilih harus berupa gambar.',
             'image.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
             'image.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
@@ -83,7 +83,7 @@ class GalleryController extends Controller
         ]);
 
         return redirect()->route('admin.galleries.index')
-            ->with('success', 'Data galeri berhasil ditambahkan.');
+            ->with('success', 'Setup berhasil ditambahkan ke galeri.');
     }
 
     public function edit(Gallery $gallery): View
@@ -104,12 +104,12 @@ class GalleryController extends Controller
             'description' => ['required', 'string', 'min:10', 'max:3000'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
-            'user_id.required' => 'Pemilik setup wajib dipilih.',
-            'category_id.required' => 'Kategori wajib dipilih.',
-            'category_id.exists' => 'Kategori tidak valid untuk galeri.',
-            'title.required' => 'Judul setup wajib diisi.',
-            'description.required' => 'Deskripsi wajib diisi.',
-            'image.image' => 'File harus berupa gambar yang valid.',
+            'user_id.required' => 'Pilih pemilik setup dulu.',
+            'category_id.required' => 'Pilih kategorinya dulu.',
+            'category_id.exists' => 'Kategori ini tidak bisa dipakai untuk galeri.',
+            'title.required' => 'Judul setup belum diisi.',
+            'description.required' => 'Deskripsi belum diisi.',
+            'image.image' => 'File yang dipilih harus berupa gambar.',
             'image.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
             'image.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
@@ -137,7 +137,7 @@ class GalleryController extends Controller
         $gallery->update($data);
 
         return redirect()->route('admin.galleries.index')
-            ->with('success', 'Data galeri berhasil diperbarui.');
+            ->with('success', 'Galeri berhasil diperbarui.');
     }
 
     public function destroy(Gallery $gallery): RedirectResponse
@@ -149,7 +149,7 @@ class GalleryController extends Controller
         $gallery->delete();
 
         return redirect()->route('admin.galleries.index')
-            ->with('success', 'Data galeri berhasil dihapus.');
+            ->with('success', 'Galeri berhasil dihapus.');
     }
 
     private function generateUniqueSlug(string $title, ?int $ignoreId = null): string

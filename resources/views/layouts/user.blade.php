@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard Member — SetupSpace')</title>
+    <title>@yield('title', 'Dashboard Member - SetupSpace')</title>
     <x-theme-script />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -79,7 +79,7 @@
                     @csrf
                     <button type="submit"
                             class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-rose-600 transition hover:border-rose-300 hover:bg-rose-50 dark:border-slate-700 dark:bg-slate-950/60 dark:text-rose-400 dark:hover:border-rose-500/40 dark:hover:bg-rose-500/10">
-                        Logout
+                        Keluar
                     </button>
                 </form>
             </div>

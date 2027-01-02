@@ -1,16 +1,16 @@
 @extends('layouts.public')
 
-@section('title', 'Register — ' . ($site?->site_name ?? 'SetupSpace'))
+@section('title', 'Daftar - ' . ($site?->site_name ?? 'SetupSpace'))
 
 @section('content')
     <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-7 shadow-2xl shadow-slate-200/80 dark:shadow-slate-950/60 sm:p-10">
             <div class="mb-7">
                 <span class="inline-block rounded-full bg-sky-50 dark:bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-700 dark:text-sky-300">
-                    Registrasi Member
+                    Daftar Member
                 </span>
                 <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Buat Akun {{ $site?->site_name ?? 'SetupSpace' }}</h1>
-                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Lengkapi seluruh data berikut untuk bergabung ke komunitas.</p>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Isi data di bawah ini untuk gabung ke komunitas.</p>
             </div>
 
             <form action="{{ route('register.post') }}" method="POST" enctype="multipart/form-data" class="flex flex-col gap-5" novalidate>
@@ -41,7 +41,7 @@
                 <div>
                     <label for="address" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Alamat</label>
                     <textarea id="address" name="address" rows="2"
-                              placeholder="Alamat lengkap Anda"
+                              placeholder="Alamat lengkap kamu"
                               class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none transition {{ $errors->has('address') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-sky-500' }}">{{ old('address') }}</textarea>
                     @error('address')
                         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -54,7 +54,7 @@
                         <input type="text" id="phone" name="phone" value="{{ old('phone') }}"
                                maxlength="14" inputmode="numeric" placeholder="xxxx-xxxx-xxxx"
                                class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none transition {{ $errors->has('phone') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-sky-500' }}">
-                        <p class="mt-1 text-[11px] text-slate-500">Otomatis terformat 12 digit (xxxx-xxxx-xxxx).</p>
+                        <p class="mt-1 text-[11px] text-slate-500">12 angka, tanda hubung terisi otomatis.</p>
                         @error('phone')
                             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                         @enderror
@@ -88,14 +88,14 @@
                     </div>
 
                     <div>
-                        <label for="photo" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Upload Foto Profil</label>
+                        <label for="photo" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Foto Profil</label>
                         <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp"
                                class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 dark:file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-sky-700 dark:file:text-sky-300 hover:file:bg-slate-200 dark:hover:file:bg-slate-700 {{ $errors->has('photo') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700' }}">
                         <p class="mt-1 text-[11px] text-slate-500">Format: JPG/JPEG/PNG/WEBP, maks. 2 MB, min. 100x100 px.</p>
                         @error('photo')
                             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                         @enderror
-                        <img id="photo-preview" src="#" alt="Preview Foto"
+                        <img id="photo-preview" src="#" alt="Pratinjau Foto"
                              class="mt-3 hidden size-16 rounded-full border border-slate-300 dark:border-slate-700 object-cover">
                     </div>
 
@@ -106,11 +106,11 @@
                                  class="rounded-lg border border-slate-300 dark:border-slate-700">
                             <button type="button" id="refresh-captcha"
                                     class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-200 dark:hover:bg-slate-700">
-                                Refresh
+                                Ganti Kode
                             </button>
                         </div>
                         <input type="text" id="captcha" name="captcha" autocomplete="off"
-                               placeholder="Masukkan 5 karakter di atas"
+                               placeholder="Ketik 5 karakter di atas"
                                class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white uppercase placeholder-slate-400 dark:placeholder-slate-500 outline-none transition {{ $errors->has('captcha') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-sky-500' }}">
                         @error('captcha')
                             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -126,7 +126,7 @@
 
             <p class="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
                 Sudah punya akun?
-                <a href="{{ route('login') }}" class="font-medium text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 hover:underline">Login di sini</a>
+                <a href="{{ route('login') }}" class="font-medium text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 hover:underline">Masuk di sini</a>
             </p>
         </div>
     </section>

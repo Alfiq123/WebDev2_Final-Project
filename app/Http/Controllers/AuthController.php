@@ -29,9 +29,9 @@ class AuthController extends Controller
             'email'    => ['required', 'email'],
             'password' => ['required', 'string'],
         ], [
-            'email.required'    => 'Email wajib diisi.',
-            'email.email'       => 'Format email tidak valid.',
-            'password.required' => 'Password wajib diisi.',
+            'email.required'    => 'Email belum diisi.',
+            'email.email'       => 'Format email salah.',
+            'password.required' => 'Password belum diisi.',
         ]);
 
         if (!Auth::attempt($credentials, $request->boolean('remember'))) {
@@ -44,11 +44,11 @@ class AuthController extends Controller
 
         if ($request->user()->isAdmin()) {
             return redirect()->route('admin.dashboard')
-                ->with('success', 'Selamat datang kembali, Admin!');
+                ->with('success', 'Selamat datang lagi, Admin!');
         }
 
         return redirect()->route('user.dashboard')
-            ->with('success', 'Berhasil login. Selamat berkarya!');
+            ->with('success', 'Berhasil masuk. Selamat berkarya!');
     }
 
     /**
@@ -141,7 +141,7 @@ class AuthController extends Controller
                 'string',
                 function (string $attribute, mixed $value, \Closure $fail) use ($sessionCaptcha): void {
                     if ($sessionCaptcha === '' || strtoupper(trim((string) $value)) !== $sessionCaptcha) {
-                        $fail('Kode captcha tidak cocok. Silakan coba lagi.');
+                        $fail('Kode captcha salah. Coba lagi, ya.');
                     }
                 },
             ],
@@ -153,24 +153,24 @@ class AuthController extends Controller
                 'dimensions:min_width=100,min_height=100',
             ],
         ], [
-            'name.required'      => 'Nama lengkap wajib diisi.',
+            'name.required'      => 'Nama lengkap belum diisi.',
             'name.min'           => 'Nama minimal 3 karakter.',
-            'npm.required'       => 'NPM / Member ID wajib diisi.',
+            'npm.required'       => 'NPM / Member ID belum diisi.',
             'npm.unique'         => 'NPM / Member ID sudah terdaftar.',
-            'address.required'   => 'Alamat wajib diisi.',
+            'address.required'   => 'Alamat belum diisi.',
             'address.min'        => 'Alamat minimal 5 karakter.',
-            'phone.required'     => 'Nomor telepon wajib diisi.',
-            'phone.regex'        => 'Format telepon wajib xxxx-xxxx-xxxx (12 digit angka).',
-            'email.required'     => 'Email wajib diisi.',
-            'email.email'        => 'Format email tidak valid.',
-            'email.regex'        => 'Format email wajib seperti xxx@xxx.xxx.',
-            'email.unique'       => 'Email sudah digunakan oleh akun lain.',
-            'password.required'  => 'Password wajib diisi.',
+            'phone.required'     => 'Nomor telepon belum diisi.',
+            'phone.regex'        => 'Nomor telepon harus 12 angka dengan format xxxx-xxxx-xxxx.',
+            'email.required'     => 'Email belum diisi.',
+            'email.email'        => 'Format email salah.',
+            'email.regex'        => 'Tulis email seperti nama@domain.com.',
+            'email.unique'       => 'Email ini sudah dipakai akun lain.',
+            'password.required'  => 'Password belum diisi.',
             'password.min'       => 'Password minimal 8 karakter.',
-            'password.confirmed' => 'Konfirmasi password tidak sama dengan password.',
-            'captcha.required'   => 'Kode captcha wajib diisi.',
-            'photo.required'     => 'Foto profil wajib diunggah.',
-            'photo.image'        => 'File harus berupa gambar yang valid.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'captcha.required'   => 'Kode captcha belum diisi.',
+            'photo.required'     => 'Foto profil belum dipilih.',
+            'photo.image'        => 'File yang dipilih harus berupa gambar.',
             'photo.mimes'        => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
             'photo.max'          => 'Ukuran foto maksimal 2 MB.',
             'photo.dimensions'   => 'Resolusi foto minimal 100x100 piksel.',
@@ -191,7 +191,7 @@ class AuthController extends Controller
         ]);
 
         return redirect()->route('login')
-            ->with('success', 'Registrasi berhasil! Silakan login dengan akun baru Anda.');
+            ->with('success', 'Pendaftaran berhasil! Silakan masuk dengan akun barumu.');
     }
 
     /**
@@ -205,6 +205,6 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')
-            ->with('success', 'Anda telah berhasil logout.');
+            ->with('success', 'Kamu sudah keluar.');
     }
 }

@@ -26,7 +26,7 @@
             <span class="rounded-full bg-cyan-50 px-2.5 py-0.5 font-medium text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-300">
                 {{ $article->category->name }}
             </span>
-            <span class="text-slate-500">{{ number_format($article->views) }} dibaca</span>
+            <span class="text-slate-500">{{ number_format($article->views) }} kali dibaca</span>
         </div>
 
         <a href="{{ route('article.show', $article) }}" class="line-clamp-2 text-base font-semibold leading-snug text-slate-900 transition group-hover:text-cyan-600 dark:text-white dark:group-hover:text-cyan-400">

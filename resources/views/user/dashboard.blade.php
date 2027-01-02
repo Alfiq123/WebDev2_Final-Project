@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'Dashboard Member — SetupSpace')
+@section('title', 'Dashboard Member - SetupSpace')
 @section('header', 'Dashboard Member')
 
 @section('content')
@@ -28,7 +28,7 @@
                         <span class="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">{{ $user->npm }}</span>
                     </div>
                     <p class="text-sm text-slate-600 dark:text-slate-400">{{ $user->email }} &middot; {{ $user->phone }}</p>
-                    <p class="text-xs text-slate-500">{{ $user->address }} &middot; Bergabung {{ $user->created_at->format('d M Y') }}</p>
+                    <p class="text-xs text-slate-500">{{ $user->address }} &middot; Gabung sejak {{ $user->created_at->format('d M Y') }}</p>
                 </div>
             </div>
 
@@ -42,19 +42,19 @@
         <section class="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
                 <div class="text-2xl font-bold text-slate-900 dark:text-white">{{ number_format($stats['galleries']) }}</div>
-                <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Total Setup Saya</div>
+                <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Setup Saya</div>
             </div>
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
                 <div class="text-2xl font-bold text-slate-900 dark:text-white">{{ number_format($stats['articles']) }}</div>
-                <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Total Artikel Saya</div>
+                <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Artikel Saya</div>
             </div>
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
                 <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{{ number_format($stats['published']) }}</div>
-                <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Artikel Terbit</div>
+                <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Artikel Tayang</div>
             </div>
             <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
                 <div class="text-2xl font-bold text-cyan-600 dark:text-cyan-400">{{ number_format($stats['views']) }}</div>
-                <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Total Pembaca</div>
+                <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Total Tayangan</div>
             </div>
         </section>
 
@@ -105,10 +105,10 @@
                                     <div class="flex items-center gap-2">
                                         <span class="truncate text-sm font-medium text-slate-900 dark:text-slate-100">{{ $article->title }}</span>
                                         <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium {{ $article->status === 'published' ? 'bg-emerald-100/80 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-100/80 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300' }}">
-                                            {{ $article->status === 'published' ? 'Terbit' : 'Draft' }}
+                                            {{ $article->status === 'published' ? 'Tayang' : 'Draft' }}
                                         </span>
                                     </div>
-                                    <span class="text-xs text-slate-500">{{ $article->category->name }} &middot; {{ number_format($article->views) }} dibaca</span>
+                                    <span class="text-xs text-slate-500">{{ $article->category->name }} &middot; {{ number_format($article->views) }} kali dibaca</span>
                                 </div>
                                 <a href="{{ route('user.articles.edit', $article) }}" class="shrink-0 text-xs font-medium text-cyan-600 dark:text-cyan-400 hover:underline">Edit</a>
                             </div>

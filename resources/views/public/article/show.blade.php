@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $article->title . ' — ' . ($site?->site_name ?? 'SetupSpace'))
+@section('title', $article->title . ' - ' . ($site?->site_name ?? 'SetupSpace'))
 
 @section('content')
     @php

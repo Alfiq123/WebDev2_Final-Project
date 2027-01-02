@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'Tulis Artikel — SetupSpace')
+@section('title', 'Tulis Artikel - SetupSpace')
 @section('header', 'Tulis Artikel Baru')
 
 @section('content')
@@ -11,7 +11,7 @@
             <div>
                 <label for="title" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Judul Artikel</label>
                 <input type="text" id="title" name="title" value="{{ old('title') }}"
-                       placeholder="Contoh: Cara Merawat Mechanical Keyboard agar Awet"
+                       placeholder="Contoh: Cara Merawat Keyboard Mechanical biar Awet"
                        class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('title') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-cyan-500' }}">
                 @error('title')
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -39,7 +39,7 @@
                     <label for="status" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Status Publikasi</label>
                     <select id="status" name="status"
                             class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('status') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-cyan-500' }}">
-                        <option value="published" @selected(old('status', 'published') === 'published')>Terbit (Published)</option>
+                        <option value="published" @selected(old('status', 'published') === 'published')>Tayangkan sekarang</option>
                         <option value="draft" @selected(old('status') === 'draft')>Simpan sebagai Draft</option>
                     </select>
                     @error('status')
@@ -56,13 +56,13 @@
                 @error('thumbnail')
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                 @enderror
-                <img id="thumbnail-preview" src="#" alt="Preview" class="mt-3 hidden aspect-video max-h-56 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
+                <img id="thumbnail-preview" src="#" alt="Pratinjau" class="mt-3 hidden aspect-video max-h-56 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
             </div>
 
             <div>
                 <label for="content" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Isi Artikel</label>
                 <textarea id="content" name="content" rows="10"
-                          placeholder="Tuliskan isi artikel atau panduan secara lengkap..."
+                          placeholder="Tulis isi artikel atau panduanmu di sini..."
                           class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm leading-relaxed text-slate-900 dark:text-white outline-none {{ $errors->has('content') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-cyan-500' }}">{{ old('content') }}</textarea>
                 @error('content')
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>

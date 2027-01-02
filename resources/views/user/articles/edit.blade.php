@@ -1,6 +1,6 @@
 @extends('layouts.user')
 
-@section('title', 'Edit Artikel — SetupSpace')
+@section('title', 'Edit Artikel - SetupSpace')
 @section('header', 'Edit Artikel')
 
 @section('content')
@@ -42,7 +42,7 @@
                     <label for="status" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Status Publikasi</label>
                     <select id="status" name="status"
                             class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('status') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-cyan-500' }}">
-                        <option value="published" @selected(old('status', $article->status) === 'published')>Terbit (Published)</option>
+                        <option value="published" @selected(old('status', $article->status) === 'published')>Tayangkan sekarang</option>
                         <option value="draft" @selected(old('status', $article->status) === 'draft')>Simpan sebagai Draft</option>
                     </select>
                     @error('status')
@@ -57,12 +57,12 @@
                     <img id="thumbnail-preview" src="{{ asset('storage/'.$article->thumbnail) }}" alt="{{ $article->title }}"
                          class="mb-3 aspect-video max-h-56 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
                 @else
-                    <img id="thumbnail-preview" src="#" alt="Preview"
+                    <img id="thumbnail-preview" src="#" alt="Pratinjau"
                          class="mb-3 hidden aspect-video max-h-56 w-auto rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
                 @endif
                 <input type="file" id="thumbnail" name="thumbnail" accept=".jpg,.jpeg,.png,.webp"
                        class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-3 py-2 text-sm text-slate-700 dark:text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 dark:file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-cyan-700 dark:file:text-cyan-300 {{ $errors->has('thumbnail') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700' }}">
-                <p class="mt-1 text-xs text-slate-500">Biarkan kosong jika tidak ingin mengganti thumbnail.</p>
+                <p class="mt-1 text-xs text-slate-500">Kosongkan kalau tidak mau ganti thumbnail.</p>
                 @error('thumbnail')
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                 @enderror

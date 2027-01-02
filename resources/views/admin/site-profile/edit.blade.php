@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Profil Website — Admin SetupSpace')
+@section('title', 'Profil Website - Admin SetupSpace')
 @section('header', 'Pengaturan Profil Website')
 
 @section('content')
@@ -10,7 +10,7 @@
 
     <div class="max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8">
         <p class="mb-6 text-xs text-slate-600 dark:text-slate-400">
-            Data di halaman ini langsung ditampilkan pada halaman <strong>Home</strong>, <strong>Profil Platform</strong>, <strong>Contact Us</strong>, dan <strong>Footer</strong> di sisi publik.
+            Isi halaman ini langsung tampil di halaman <strong>Beranda</strong>, <strong>Profil Platform</strong>, <strong>Kontak</strong>, dan <strong>Footer</strong> website.
         </p>
 
         <form action="{{ route('admin.site-profile.update') }}" method="POST" enctype="multipart/form-data" class="flex flex-col gap-5" novalidate>
@@ -62,7 +62,7 @@
                     <input type="text" id="phone" name="phone" value="{{ old('phone', $siteProfile?->phone) }}"
                            maxlength="14" inputmode="numeric" placeholder="xxxx-xxxx-xxxx"
                            class="w-full rounded-xl border bg-white dark:bg-slate-950/70 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none {{ $errors->has('phone') ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700 focus:border-amber-500' }}">
-                    <p class="mt-1 text-[11px] text-slate-500">Format 12 digit (xxxx-xxxx-xxxx).</p>
+                    <p class="mt-1 text-[11px] text-slate-500">12 angka (xxxx-xxxx-xxxx).</p>
                     @error('phone')
                         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
                     @enderror
@@ -75,7 +75,7 @@
                             <img id="logo-preview" src="{{ asset('storage/'.$siteProfile->logo) }}" alt="Logo"
                                  class="size-12 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
                         @else
-                            <img id="logo-preview" src="#" alt="Preview Logo"
+                            <img id="logo-preview" src="#" alt="Pratinjau Logo"
                                  class="hidden size-12 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 object-cover">
                         @endif
                         <input type="file" id="logo" name="logo" accept=".jpg,.jpeg,.png,.webp"

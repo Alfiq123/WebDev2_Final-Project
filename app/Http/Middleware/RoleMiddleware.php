@@ -13,11 +13,11 @@ class RoleMiddleware
     {
         if (!Auth::check()) {
             return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu.');
+                ->with('error', 'Silakan masuk dulu.');
         }
 
         if (!in_array($request->user()->role, $roles, true)) {
-            abort(403, 'Akses ditolak. Anda tidak memiliki izin membuka halaman ini.');
+            abort(403, 'Akses ditolak. Kamu tidak punya izin untuk membuka halaman ini.');
         }
 
         return $next($request);

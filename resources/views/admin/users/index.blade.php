@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola User — Admin SetupSpace')
-@section('header', 'Kelola User')
+@section('title', 'Kelola Pengguna - Admin SetupSpace')
+@section('header', 'Kelola Pengguna')
 
 @section('header_actions')
     <a href="{{ route('admin.users.create') }}"
        class="rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-400">
-        + Tambah User
+        + Tambah Pengguna
     </a>
 @endsection
 
@@ -19,7 +19,7 @@
                 class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-amber-500">
             <option value="">Semua Role</option>
             <option value="admin" @selected($role === 'admin')>Admin</option>
-            <option value="user" @selected($role === 'user')>User (Member)</option>
+            <option value="user" @selected($role === 'user')>Member</option>
         </select>
         <button type="submit"
                 class="rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-200 dark:hover:bg-slate-700">
@@ -38,7 +38,7 @@
             <table class="w-full text-left text-sm">
                 <thead class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-xs font-semibold tracking-wider text-slate-600 dark:text-slate-400 uppercase">
                     <tr>
-                        <th class="px-5 py-3.5">User</th>
+                        <th class="px-5 py-3.5">Pengguna</th>
                         <th class="px-5 py-3.5">Kontak</th>
                         <th class="px-5 py-3.5">Role</th>
                         <th class="px-5 py-3.5">Karya</th>
@@ -87,7 +87,7 @@
                                     </a>
                                     @if ($user->id !== auth()->id())
                                         <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                                              onsubmit="return confirm('Hapus user ini beserta seluruh galeri dan artikel miliknya?')">
+                                              onsubmit="return confirm('Hapus pengguna ini beserta semua galeri dan artikelnya?')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
@@ -96,14 +96,14 @@
                                             </button>
                                         </form>
                                     @else
-                                        <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-slate-500">Anda</span>
+                                        <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-slate-500">Kamu</span>
                                     @endif
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">Tidak ada user yang ditemukan.</td>
+                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">Pengguna tidak ditemukan.</td>
                         </tr>
                     @endforelse
                 </tbody>

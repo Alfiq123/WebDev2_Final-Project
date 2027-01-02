@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Pesan Contact Us — Admin SetupSpace')
-@section('header', 'Kotak Masuk Contact Us')
+@section('title', 'Pesan Masuk - Admin SetupSpace')
+@section('header', 'Kotak Masuk')
 
 @section('content')
     <form action="{{ route('admin.contacts.index') }}" method="GET" class="mb-6 flex flex-wrap gap-3">
@@ -65,7 +65,7 @@
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-                                            {{ $contact->is_read ? 'Tandai Baru' : 'Tandai Dibaca' }}
+                                            {{ $contact->is_read ? 'Tandai Belum Dibaca' : 'Tandai Dibaca' }}
                                         </button>
                                     </form>
                                     <form action="{{ route('admin.contacts.destroy', $contact) }}" method="POST"
@@ -81,7 +81,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">Tidak ada pesan masuk.</td>
+                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">Belum ada pesan masuk.</td>
                         </tr>
                     @endforelse
                 </tbody>

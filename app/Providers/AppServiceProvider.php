@@ -27,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
                 ->by($email.'|'.$request->ip())
                 ->response(function () {
                     return back()
-                        ->withErrors(['email' => 'Terlalu banyak percobaan login. Silakan coba lagi dalam 1 menit.'])
+                        ->withErrors(['email' => 'Terlalu sering gagal masuk. Coba lagi 1 menit lagi, ya.'])
                         ->onlyInput('email');
                 });
         });
